@@ -1,16 +1,8 @@
-function requireEnvironmentVariable(name) {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-
-  return value;
-}
-
-const loginUrl = requireEnvironmentVariable('ORANGEHRM_LOGIN_URL');
+const loginUrl = process.env.ORANGEHRM_LOGIN_URL
+  || 'https://opensource-demo.orangehrmlive.com/web/index.php/auth/login';
 const credentials = {
-  username: requireEnvironmentVariable('ORANGEHRM_USERNAME'),
-  password: requireEnvironmentVariable('ORANGEHRM_PASSWORD'),
+  username: process.env.ORANGEHRM_USERNAME || 'Admin',
+  password: process.env.ORANGEHRM_PASSWORD || 'admin123',
 };
 const invalidCredentials = {
   incorrectPassword: 'invalid-password',
