@@ -1,12 +1,12 @@
 // @ts-check
-import { defineConfig, devices } from '@playwright/test';
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { defineConfig, devices } from "@playwright/test";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 
-const envFile = resolve(process.cwd(), '.env');
+const envFile = resolve(process.cwd(), ".env");
 if (existsSync(envFile)) {
-  if (typeof process.loadEnvFile !== 'function') {
-    throw new Error('Loading .env files requires Node.js 20.12 or later.');
+  if (typeof process.loadEnvFile !== "function") {
+    throw new Error("Loading .env files requires Node.js 20.12 or later.");
   }
 
   process.loadEnvFile(envFile);
@@ -20,7 +20,7 @@ if (existsSync(envFile)) {
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
-  testDir: './tests',
+  testDir: "./tests",
   /* Keep each browser project's tests sequential to avoid WebKit crashes. */
   fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -30,31 +30,32 @@ export default defineConfig({
   /* Run one browser worker at a time to avoid intermittent WebKit crashes. */
   workers: 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: "html",
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: "on-first-retry",
+    headless: true,
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
     },
 
     {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"] },
     },
 
     {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
     },
 
     /* Test against mobile viewports. */
@@ -85,4 +86,3 @@ export default defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
 });
-
